@@ -58,10 +58,6 @@ class Template:
         needed = (set(self.question_slots) | set(self.answer_slots)) - {self.guess_slot}
         return tuple(sorted(needed))
 
-
-# --------------------------------------------------------------------------
-# 1. Geography: largest city + language
-# --------------------------------------------------------------------------
 LARGEST_CITY_LANGUAGE = Template(
     key="largest_city_language",
     description="Largest city in a region + the language spoken there.",
@@ -113,9 +109,8 @@ LARGEST_CITY_LANGUAGE = Template(
 )
 
 
-# --------------------------------------------------------------------------
 # 2. Geography: capital + currency
-# --------------------------------------------------------------------------
+
 CAPITAL_CURRENCY = Template(
     key="capital_currency",
     description="Capital city of a country + the currency used there.",
@@ -156,10 +151,8 @@ CAPITAL_CURRENCY = Template(
     ),
 )
 
-
-# --------------------------------------------------------------------------
 # 3. Literature: author + publication year
-# --------------------------------------------------------------------------
+
 BOOK_AUTHOR_YEAR = Template(
     key="book_author_year",
     description="Author of a novel + the year it was published.",
@@ -187,10 +180,8 @@ BOOK_AUTHOR_YEAR = Template(
     ),
 )
 
-
-# --------------------------------------------------------------------------
 # 4. Geography: highest mountain + location
-# --------------------------------------------------------------------------
+
 HIGHEST_MOUNTAIN = Template(
     key="highest_mountain",
     description="Highest mountain in a region + the country it sits in.",
@@ -226,9 +217,8 @@ HIGHEST_MOUNTAIN = Template(
 )
 
 
-# --------------------------------------------------------------------------
 # 5. Technology: programming language creator + first release
-# --------------------------------------------------------------------------
+
 LANGUAGE_CREATOR_YEAR = Template(
     key="language_creator_year",
     description="Creator of a programming language + first release year.",
@@ -258,9 +248,8 @@ LANGUAGE_CREATOR_YEAR = Template(
 )
 
 
-# --------------------------------------------------------------------------
 # 6. Chemistry: element symbol + classification
-# --------------------------------------------------------------------------
+
 ELEMENT_SYMBOL_CLASS = Template(
     key="element_symbol_class",
     description="Chemical symbol of an element + its classification.",
@@ -295,9 +284,8 @@ ELEMENT_SYMBOL_CLASS = Template(
 )
 
 
-# --------------------------------------------------------------------------
 # 7. History: independence year + former ruler
-# --------------------------------------------------------------------------
+
 INDEPENDENCE_YEAR_RULER = Template(
     key="independence_year_ruler",
     description="Year a country gained independence + the power that ruled it before.",
@@ -332,9 +320,8 @@ INDEPENDENCE_YEAR_RULER = Template(
 )
 
 
-# --------------------------------------------------------------------------
 # 8. Economy: currency -> country + capital (with explicit guess pool)
-# --------------------------------------------------------------------------
+
 CURRENCY_COUNTRY_CAPITAL = Template(
     key="currency_country_capital",
     description="Country using a currency + its capital.",
@@ -373,10 +360,8 @@ CURRENCY_COUNTRY_CAPITAL = Template(
     ),
 )
 
-
-# --------------------------------------------------------------------------
 # 9. Sport: World Cup winner + host
-# --------------------------------------------------------------------------
+
 WORLDCUP_WINNER_HOST = Template(
     key="worldcup_winner_host",
     description="FIFA World Cup winner in a year + the host of that tournament.",
@@ -409,9 +394,8 @@ WORLDCUP_WINNER_HOST = Template(
 )
 
 
-# --------------------------------------------------------------------------
 # 10. Art: painting + artist + museum
-# --------------------------------------------------------------------------
+
 PAINTING_ARTIST_MUSEUM = Template(
     key="painting_artist_museum",
     description="Painter of a famous work + the museum that holds it.",
@@ -451,9 +435,9 @@ PAINTING_ARTIST_MUSEUM = Template(
 )
 
 
-# --------------------------------------------------------------------------
+
 # 11. Music: album + artist + release year
-# --------------------------------------------------------------------------
+
 ALBUM_ARTIST_YEAR = Template(
     key="album_artist_year",
     description="Artist who released an album + the year it came out.",
@@ -482,9 +466,9 @@ ALBUM_ARTIST_YEAR = Template(
 )
 
 
-# --------------------------------------------------------------------------
+
 # 12. Geography: longest river + where it flows
-# --------------------------------------------------------------------------
+
 LONGEST_RIVER_MOUTH = Template(
     key="longest_river_mouth",
     description="Longest river in a region + the sea it flows into.",
