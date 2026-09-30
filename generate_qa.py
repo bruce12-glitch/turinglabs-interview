@@ -1,11 +1,4 @@
-#!/usr/bin/env python3
-"""Generate and validate synthetic question/answer pairs.
 
- python generate_qa.py list
- python generate_qa.py generate --per-template 10 --out qa_pairs.jsonl
- python generate_qa.py generate --per-template 50 --format csv --out qa_pairs.csv
- python generate_qa.py validate --path qa_pairs.jsonl
-"""
 from __future__ import annotations
 
 import argparse
@@ -24,9 +17,8 @@ SPACE_BEFORE_PUNCT = re.compile(r"\s+([.,!?;:])")
 PLACEHOLDER = re.compile(r"[{}]")
 
 
-# --------------------------------------------------------------------------
 # text helpers
-# --------------------------------------------------------------------------
+
 def tidy(text: str, normalize_punctuation: bool = False) -> str:
     text = " ".join(text.split())
     if normalize_punctuation:
@@ -38,9 +30,9 @@ def capitalize_first(text: str) -> str:
     return text[:1].upper() + text[1:] if text else text
 
 
-# --------------------------------------------------------------------------
+
 # generation
-# --------------------------------------------------------------------------
+
 def build_pair(
     template: Template,
     rng: random.Random,
@@ -105,9 +97,9 @@ def generate(
     return pairs
 
 
-# --------------------------------------------------------------------------
+
 # validation
-# --------------------------------------------------------------------------
+
 def validate_pairs(pairs: Sequence[Pair], *, strict: bool = True) -> List[str]:
     problems: List[str] = []
     seen_questions = set()
@@ -135,9 +127,9 @@ def validate_pairs(pairs: Sequence[Pair], *, strict: bool = True) -> List[str]:
     return problems
 
 
-# --------------------------------------------------------------------------
+
 # io
-# --------------------------------------------------------------------------
+
 def write_pairs(pairs: Sequence[Pair], out: str, fmt: str) -> None:
     handle: TextIO
     own_handle = out != "-"
@@ -185,9 +177,8 @@ def read_pairs(path: str) -> List[Pair]:
     return pairs
 
 
-# --------------------------------------------------------------------------
 # commands
-# --------------------------------------------------------------------------
+
 def resolve_templates(names: Sequence[str] | None) -> List[Template]:
     if not names:
         return list(TEMPLATES)
